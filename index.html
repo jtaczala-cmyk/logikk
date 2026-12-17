@@ -30,6 +30,7 @@
 <meta name="twitter:image" content="https://stop60.no/logikk/og-no.jpg?v=1" />
 <meta name="twitter:image:alt" content="Ren logikk: et 9×9-brett med tall, notater og tallknapper 1–9" />
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Ren logikk","alternateName":["Czysta logika","Pure Logic"],"url":"https://stop60.no/logikk/","description":"Ren logikk er et gratis tallpuslespill: fyll inn 1–9 uten gjentakelser i rad, kolonne eller 3×3-rute. Ingen tilfeldigheter, korte runder, dagens brett – uten app, reklame og konto.","image":"https://stop60.no/logikk/og-no.jpg?v=1","inLanguage":["nb","pl","en"],"genre":["Puzzle","Logic puzzle","Number puzzle"],"gamePlatform":"Web browser","applicationCategory":"GameApplication","operatingSystem":"Any (web browser)","playMode":"SinglePlayer","numberOfPlayers":{"@type":"QuantitativeValue","minValue":1,"maxValue":1},"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"NOK","availability":"https://schema.org/InStock"},"publisher":{"@type":"Organization","name":"Stop60","url":"https://stop60.no/"},"copyrightHolder":{"@type":"Organization","name":"Stop60"},"copyrightYear":2026}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Er Ren logikk gratis?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Du åpner siden og spiller. Det koster ingenting, det er ingen reklame, og du laster ikke ned en app."}}, {"@type": "Question", "name": "Må jeg ha en konto?", "acceptedAnswer": {"@type": "Answer", "text": "Nei. Brettet lagres automatisk i nettleseren på denne enheten, så du kan fortsette senere. Når siden først er lastet, virker spillet også uten nett."}}, {"@type": "Question", "name": "Kommer det et nytt puslespill hver dag?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Dagens brett er likt for alle som har samme dato, og et nytt kommer når datoen skifter. Det er et lett brett, vanligvis 2–5 minutter. Du kan også starte et lett, middels eller vanskelig brett når du vil."}}, {"@type": "Question", "name": "Virker det på telefon?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. På telefon trykker du en tom rute og deretter et tall nederst. På PC kan du bruke musen eller tastaturet: 1–9, piltaster, Backspace, N for notater og Z for angre."}}, {"@type": "Question", "name": "Hvordan telles rekken og resultatet?", "acceptedAnswer": {"@type": "Answer", "text": "Rekken er dager på rad der du har løst dagens brett. Den vises i menyen, sammen med den lengste rekken din. Når du deler resultatet, følger tiden med, og hint og feil vises som farger, uten å røpe løsningen. I en utfordring er tallet 5 minus brukte hint og feil, og minst 1. Klokken på skjermen og beste tid vises bare hvis du slår på tidsmodus."}}, {"@type": "Question", "name": "Hvor mange hint får jeg?", "acceptedAnswer": {"@type": "Answer", "text": "Tre per brett. Et hint fyller inn neste rute som kan løses med logikk, og sier hvorfor. Ligger det et feil tall på brettet, fjerner hintet det først. Den gylne kulen åpner en veileder med to steg. Det første sier hvor du skal se, uten å røpe sifferet."}}]}</script>
 <meta name="copyright" content="© 2026 Stop60 · All rights reserved" />
 <meta name="theme-color" content="#12110f" />
 <meta name="color-scheme" content="dark" />
@@ -270,6 +271,24 @@ a{color:var(--teal)}
   #pad.notes .k{font-size:20px}
   #foot{padding-top:2px}
 }
+
+/* 2026-12-17: guide under the full-screen board. The board stays one screen. */
+body{overflow-x:hidden;overflow-y:auto}
+#app,#boardWrap,#pad,#tools{touch-action:none}
+.seo-page{user-select:text;-webkit-user-select:text;touch-action:manipulation;max-width:40rem;margin:0 auto;padding:1.1rem 1rem 2.6rem;color:var(--txt)}
+.seo-page h2{font:600 1.55rem/1.2 var(--disp);letter-spacing:.02em;margin:1.5rem 0 .55rem;color:var(--ink);scroll-margin-top:72px}
+.seo-page h3{font:600 1.15rem/1.3 var(--body);margin:1rem 0 .3rem;color:var(--ink)}
+.seo-page p,.seo-page li{font-size:1.05rem;line-height:1.55}
+.seo-page ol,.seo-page ul{margin:.2rem 0 .8rem;padding-left:1.25rem}
+.seo-page li{margin:.4rem 0}
+.seo-page a{color:var(--teal2)}
+.seo-page .why{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:.85rem 1rem;margin:0 0 .8rem}
+.seo-page .shots{display:grid;gap:12px;margin:.6rem 0 1rem;justify-items:center}
+.seo-page .shots img{width:min(100%,390px);height:auto;border-radius:16px;border:1px solid var(--line);background:#000}
+.seo-page a.back{display:inline-flex;align-items:center;justify-content:center;min-height:52px;margin:.2rem 0 .4rem;padding:0 18px;border-radius:999px;background:var(--teal);color:#042f2e;font-weight:700;text-decoration:none}
+a.land-menu{display:flex;align-items:center;justify-content:center;min-height:48px;margin:10px 0 2px;padding:8px 12px;border-radius:14px;border:2px solid var(--teal);color:var(--teal2);font-weight:700;text-decoration:none;text-align:center}
+#foot a.land{display:flex;align-items:center;justify-content:center;min-height:40px;margin:0 auto 4px;padding:0 14px;border-radius:999px;background:var(--teal);color:#042f2e;font:700 15px/1.2 var(--body);letter-spacing:0;text-decoration:none;text-align:center}
+#foot a.jump{display:block;margin:0 0 4px;color:var(--teal2);font-size:13px;letter-spacing:0;text-decoration:underline}
 /* first-visit how-to: short card, scroll inside short landscape, Play stays tappable */
 #howto .card{overflow-x:hidden;overflow-y:auto}
 #howto .pts{overflow-wrap:break-word}
@@ -301,7 +320,7 @@ a{color:var(--teal)}
     <button class="tb" id="tHint"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg><span data-t="hint">Hint</span><i class="badge" id="hintBadge">3</i></button>
   </section>
   <section id="pad" aria-label="1–9"></section>
-  <footer id="foot">© 2026 Stop60 · <span data-t="rights">Alle rettigheter forbeholdt</span><span id="fPrivW" hidden> · <a class="privl" id="fPriv" href="/logikk/personvern/" data-t="privacy">Personvern</a></span></footer>
+  <footer id="foot"><a class="land" href="/daglig-hjernetrim/">Daglig hjernetrim</a><a class="jump" href="#slik-spiller-du">Slik spiller du</a>© 2026 Stop60 · <span data-t="rights">Alle rettigheter forbeholdt</span><span id="fPrivW" hidden> · <a class="privl" id="fPriv" href="/logikk/personvern/" data-t="privacy">Personvern</a></span></footer>
 </div>
 
 <div class="ov" id="menu" hidden><div class="card">
@@ -316,6 +335,7 @@ a{color:var(--teal)}
     <button class="btn" id="mHard" data-d="hard"><span data-t="hard">Vanskelig</span><small data-t="hardT">15–30 min</small></button>
   </div>
   <button class="btn tl" id="mDaily"><span class="bt"><span data-t="daily">Dagens brett</span><small id="mDailyInfo"></small></span></button>
+  <a class="land-menu" href="/daglig-hjernetrim/">Daglig hjernetrim</a>
   <p class="dmeta" id="mStreak"></p>
   <p class="dmeta" id="mNext"></p>
   <button class="tg" id="mTimed" role="switch" aria-checked="false"><span><span data-t="timed">Tidsmodus</span><small data-t="timedSub">Klokke og beste tider (av som standard)</small></span><i class="sw"></i></button>
@@ -381,6 +401,44 @@ a{color:var(--teal)}
   <p data-t="confirmNew">Starte et nytt brett? Det nåværende går tapt.</p>
   <div class="row"><button class="btn" id="cNo" data-t="no">Nei</button><button class="btn main" id="cYes" data-t="yes">Ja</button></div>
 </div></div>
+
+
+<article class="seo-page" id="om-spillet" lang="nb">
+<p class="why">Et nytt dagens brett kommer når datoen skifter, og det er det samme for alle med samme dato. Løser du det, teller dagen med i rekken.</p>
+<p><a class="back" href="/daglig-hjernetrim/">Daglig hjernetrim</a></p>
+<h2 id="slik-spiller-du">Slik spiller du</h2>
+<ol>
+<li>Trykk på en tom rute. Trykk deretter på et tall fra 1 til 9.</li>
+<li>Hvert tall skal stå nøyaktig én gang i hver rad, hver kolonne og hver 3×3-rute. Tall som ligger der fra start, kan du ikke endre.</li>
+<li>Notater er små kandidater. Når du setter inn et tall, strykes det fra notatene i samme rad, kolonne og rute.</li>
+<li>Angre tar siste trekk tilbake. Visk ut tømmer ruten du har valgt. Du har tre hint på hvert brett.</li>
+</ol>
+<h2>Tips</h2>
+<ul>
+<li>Se etter en rute der bare ett tall passer, eller et tall som bare har én ledig plass.</li>
+<li>Hvert brett har én løsning. Du trenger ikke gjette.</li>
+<li>Den gylne kulen åpner veilederen. Første steg sier hvor du skal se, uten å røpe sifferet.</li>
+<li>Vis feil er på fra start og farger feil tall røde. Du kan slå det av i menyen.</li>
+<li>Løs dagens brett i dag. I morgen kommer et nytt, og rekken teller dager på rad.</li>
+</ul>
+<h2>Slik ser spillet ut</h2>
+<div class="shots">
+<img src="brett-med-tall.webp" width="780" height="1688" alt="Ren logikk på telefon: et 9×9-tallbrett merket Dagens, med tallknapper 1–9, angre, visk ut, notater og hint."/>
+<img src="notater-paa-brettet.webp" width="780" height="1688" alt="Ren logikk med notater på: små siffer i den valgte ruten, og notatknappen er markert."/>
+</div>
+<h2>Kom tilbake i morgen</h2>
+<p>Dagens brett byttes når datoen skifter. Løser du det, teller dagen med i rekken, og den lengste rekken blir liggende på enheten. Slår du på tidsmodus, kan du prøve å slå din egen beste tid. Færre hint og færre feil gir et høyere tall av 5 når du deler resultatet.</p>
+<h2>Spørsmål</h2>
+<div class="faq">
+<h3>Er Ren logikk gratis?</h3><p>Ja. Du åpner siden og spiller. Det koster ingenting, det er ingen reklame, og du laster ikke ned en app.</p>
+<h3>Må jeg ha en konto?</h3><p>Nei. Brettet lagres automatisk i nettleseren på denne enheten, så du kan fortsette senere. Når siden først er lastet, virker spillet også uten nett.</p>
+<h3>Kommer det et nytt puslespill hver dag?</h3><p>Ja. Dagens brett er likt for alle som har samme dato, og et nytt kommer når datoen skifter. Det er et lett brett, vanligvis 2–5 minutter. Du kan også starte et lett, middels eller vanskelig brett når du vil.</p>
+<h3>Virker det på telefon?</h3><p>Ja. På telefon trykker du en tom rute og deretter et tall nederst. På PC kan du bruke musen eller tastaturet: 1–9, piltaster, Backspace, N for notater og Z for angre.</p>
+<h3>Hvordan telles rekken og resultatet?</h3><p>Rekken er dager på rad der du har løst dagens brett. Den vises i menyen, sammen med den lengste rekken din. Når du deler resultatet, følger tiden med, og hint og feil vises som farger, uten å røpe løsningen. I en utfordring er tallet 5 minus brukte hint og feil, og minst 1. Klokken på skjermen og beste tid vises bare hvis du slår på tidsmodus.</p>
+<h3>Hvor mange hint får jeg?</h3><p>Tre per brett. Et hint fyller inn neste rute som kan løses med logikk, og sier hvorfor. Ligger det et feil tall på brettet, fjerner hintet det først. Den gylne kulen åpner en veileder med to steg. Det første sier hvor du skal se, uten å røpe sifferet.</p>
+</div>
+<p><a class="back" href="#app">Tilbake til brettet</a></p>
+</article>
 
 <script>
 /* Czysta logika / Ren logikk / Pure Logic – puzzle engine. © 2026 Stop60. All rights reserved.
@@ -1166,5 +1224,19 @@ try {
 <script>addEventListener("load",function(){window.StopWisdom&&StopWisdom.show({after:document.getElementById("mDaily")})});</script>
 <script src="/assets/s60-back.js?v=2" data-game="logikk" data-pos="tl" data-compact="1" data-end="after:#wAgain|in:#menu .card" defer></script>
 <script src="/assets/s60-cameo.js?v=3" data-game="logikk" data-block=".ov" data-ls="logikk_prefs_v1:mute" data-top="60" defer></script>
+<script>
+(function () {
+  var ticking = false;
+  function sync() {
+    ticking = false;
+    var orb = document.getElementById("plc-orb");
+    if (!orb) return;
+    orb.style.visibility = window.scrollY > 24 ? "hidden" : "";
+  }
+  window.addEventListener("scroll", function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(sync); }
+  }, { passive: true });
+})();
+</script>
 </body>
 </html>
