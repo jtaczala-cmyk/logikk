@@ -30,6 +30,7 @@
 <meta name="twitter:image" content="https://stop60.no/logikk/og-pl.jpg?v=1" />
 <meta name="twitter:image:alt" content="Czysta logika: plansza 9×9 z cyframi, notatkami i przyciskami 1–9" />
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Czysta logika","alternateName":["Ren logikk","Pure Logic"],"url":"https://stop60.no/logikk/pl/","description":"Czysta logika to darmowa łamigłówka liczbowa: wpisz cyfry 1–9 bez powtórzeń w wierszu, kolumnie i kwadracie 3×3. Bez losowości, krótkie rundy, plansza dnia – bez aplikacji, reklam i konta.","image":"https://stop60.no/logikk/og-pl.jpg?v=1","inLanguage":["nb","pl","en"],"genre":["Puzzle","Logic puzzle","Number puzzle"],"gamePlatform":"Web browser","applicationCategory":"GameApplication","operatingSystem":"Any (web browser)","playMode":"SinglePlayer","numberOfPlayers":{"@type":"QuantitativeValue","minValue":1,"maxValue":1},"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"NOK","availability":"https://schema.org/InStock"},"publisher":{"@type":"Organization","name":"Stop60","url":"https://stop60.no/"},"copyrightHolder":{"@type":"Organization","name":"Stop60"},"copyrightYear":2026}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Czy Czysta logika jest darmowa?","acceptedAnswer":{"@type":"Answer","text":"Tak. Grasz za darmo w przeglądarce, bez reklam i bez opłat."}},{"@type":"Question","name":"Czy potrzebuję konta?","acceptedAnswer":{"@type":"Answer","text":"Nie. Nie ma logowania. Plansza zapisuje się na urządzeniu, więc możesz zamknąć stronę i wrócić później."}},{"@type":"Question","name":"Czy codziennie jest nowa łamigłówka?","acceptedAnswer":{"@type":"Answer","text":"Tak. Plansza dnia jest taka sama dla wszystkich i zmienia się każdego dnia. To łatwy poziom, który zwykle zajmuje kilka minut."}},{"@type":"Question","name":"Czy mogę grać na telefonie?","acceptedAnswer":{"@type":"Answer","text":"Tak. Gra działa w przeglądarce na telefonie i na większym ekranie, bez aplikacji. Gdy strona jest już wczytana, możesz grać dalej bez sieci."}},{"@type":"Question","name":"Czy jest passa albo punkty?","acceptedAnswer":{"@type":"Answer","text":"Passa liczy dni z rzędu z rozwiązaną planszą dnia, a najdłuższa passa też jest widoczna. Gra nie zapisuje punktacji. Najlepszy czas zbiera się tylko po włączeniu trybu czasowego w menu. Tryb czasowy jest domyślnie wyłączony."}}]}</script>
 <meta name="copyright" content="© 2026 Stop60 · All rights reserved" />
 <meta name="theme-color" content="#12110f" />
 <meta name="color-scheme" content="dark" />
@@ -56,8 +57,8 @@
   --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px);--cell:38px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font:400 16px/1.5 var(--body);overscroll-behavior:none;-webkit-text-size-adjust:100%}
-body{overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--txt);font:400 16px/1.5 var(--body);overscroll-behavior:none;-webkit-text-size-adjust:100%}
+body{overflow-x:hidden;overflow-y:auto;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation;padding:0}
 button:focus-visible,a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 a{color:var(--teal)}
@@ -274,6 +275,25 @@ a{color:var(--teal)}
 #howto .card{overflow-x:hidden;overflow-y:auto}
 #howto .pts{overflow-wrap:break-word}
 #howto #howtoPlay{position:sticky;bottom:0;z-index:1}
+/* 2026-12-17: copy under the game. #app stays one viewport so play stays on the first screen. */
+.om-spill{position:relative;z-index:19;max-width:560px;margin:0 auto;padding:28px 18px 56px;background:var(--bg);border-top:1px solid var(--line);color:var(--txt)}
+@media (min-width:700px){.om-spill{border-left:1px solid var(--line);border-right:1px solid var(--line)}}
+.om-spill,.om-spill *{-webkit-user-select:text;user-select:text}
+.om-spill h2{margin:28px 0 8px;font:600 26px/1.15 var(--disp);letter-spacing:.02em;color:var(--ink)}
+.om-spill h2:first-child{margin-top:0}
+.om-spill p,.om-spill li,.om-spill dd{font-size:16.5px;line-height:1.55;color:var(--soft)}
+.om-spill .om-lead{margin:0 0 12px;color:var(--txt)}
+.om-spill ol{margin:0;padding:0 0 0 1.15em;display:grid;gap:12px}
+.om-spill li::marker{color:var(--teal);font-weight:600}
+.om-spill strong{color:var(--ink);font-weight:600}
+.om-shots{display:grid;gap:16px;margin:18px 0 4px}
+.om-shots figure{margin:0}
+.om-shots img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:var(--bg2)}
+.om-shots figcaption{margin-top:6px;font-size:13.5px;line-height:1.4;color:var(--mut)}
+.om-spill dt{margin-top:16px;font:600 18px/1.3 var(--disp);color:var(--ink)}
+.om-spill dd{margin:4px 0 0}
+.om-more{margin:22px 0 0}
+.om-more a{font-weight:600;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -303,6 +323,32 @@ a{color:var(--teal)}
   <section id="pad" aria-label="1–9"></section>
   <footer id="foot">© 2026 Stop60 · <span data-t="rights">Wszelkie prawa zastrzeżone</span><span id="fPrivW" hidden> · <a class="privl" id="fPriv" href="/logikk/personvern/" data-t="privacy">Prywatność</a></span></footer>
 </div>
+<article id="om-spillet" class="om-spill">
+  <h2>Wskazówki</h2>
+  <p class="om-lead">Na krótką przerwę z Czystą logiką na stop60.no. Plansza zostaje u góry, więc możesz grać od razu.</p>
+  <ol>
+    <li><strong>Szukaj tego, co pasuje tylko w jedno miejsce.</strong> Pole, w którym wchodzi tylko jedna cyfra, albo cyfra z jednym wolnym miejscem w wierszu, kolumnie lub kwadracie 3×3.</li>
+    <li><strong>Włącz notatki,</strong> gdy chcesz wpisywać małych kandydatów. Gdy ustawisz cyfrę, znika ona z notatek w tym samym wierszu, kolumnie i kwadracie.</li>
+    <li><strong>Masz trzy podpowiedzi na planszę.</strong> Podpowiedź wpisuje następne pole, które da się rozwiązać logicznie, i mówi dlaczego. Jeśli na planszy jest błędna cyfra, podpowiedź najpierw ją usuwa.</li>
+    <li><strong>Błędne cyfry są czerwone.</strong> Pokazywanie błędów jest włączone od startu i możesz je wyłączyć w menu. Cyfr podanych na początku nie zmienisz, a każda plansza ma jedno rozwiązanie.</li>
+  </ol>
+  <h2>Jutro czeka nowa plansza</h2>
+  <p>Plansza dnia jest taka sama dla wszystkich i zmienia się każdego dnia. Rozwiązanie dolicza dzień do passy: dni z rzędu, a obok najdłuższa passa. Jeśli chcesz zegar i najlepszy czas, włącz tryb czasowy w menu. Bez trybu czasowego nie ma zegara i nie ma pośpiechu.</p>
+  <h2>Pytania i odpowiedzi</h2>
+  <dl>
+    <dt>Czy Czysta logika jest darmowa?</dt>
+    <dd>Tak. Grasz za darmo w przeglądarce, bez reklam i bez opłat.</dd>
+    <dt>Czy potrzebuję konta?</dt>
+    <dd>Nie. Nie ma logowania. Plansza zapisuje się na urządzeniu, więc możesz zamknąć stronę i wrócić później.</dd>
+    <dt>Czy codziennie jest nowa łamigłówka?</dt>
+    <dd>Tak. Plansza dnia jest taka sama dla wszystkich i zmienia się każdego dnia. To łatwy poziom, który zwykle zajmuje kilka minut.</dd>
+    <dt>Czy mogę grać na telefonie?</dt>
+    <dd>Tak. Gra działa w przeglądarce na telefonie i na większym ekranie, bez aplikacji. Gdy strona jest już wczytana, możesz grać dalej bez sieci.</dd>
+    <dt>Czy jest passa albo punkty?</dt>
+    <dd>Passa liczy dni z rzędu z rozwiązaną planszą dnia, a najdłuższa passa też jest widoczna. Gra nie zapisuje punktacji. Najlepszy czas zbiera się tylko po włączeniu trybu czasowego w menu. Tryb czasowy jest domyślnie wyłączony.</dd>
+  </dl>
+  <p class="om-more"><a href="https://stop60.no/daglig-hjernetrim/">Więcej o codziennej łamigłówce</a></p>
+</article>
 
 <div class="ov" id="menu" hidden><div class="card">
   <div class="hero"><div class="hgrid" aria-hidden="true"><i>5</i><i class="t">3</i><i></i><i>6</i><i class="r">7</i><i class="t">1</i><i></i><i>9</i><i>8</i></div>
