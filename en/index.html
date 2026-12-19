@@ -808,10 +808,18 @@ function showSolvedDaily() {
   } else if (!S.counted) { S.counted = 1; save(); }
   notesMode = false; pickDigit = 0; clockStop(); hide('menu'); hide('confirm'); build(); render(); openWin();
 }
+function challengeParam() {
+  try {
+    var s = (new URLSearchParams(location.search).get('challenge') || '').trim();
+    return /^[A-Za-z0-9._:-]{1,64}$/.test(s) ? s : '';
+  } catch (e) { return ''; }
+}
 function newBoard(diff, daily) {
-  if (daily && todayDailySolved()) { showSolvedDaily(); return; } // a solved official daily is never regenerated or re-tracked
+  var ch = challengeParam();
+  if (ch && /^\d{4}-\d{2}-\d{2}$/.test(ch)) daily = true;
+  if (daily && todayDailySolved() && (!ch || ch === LG.dayKey())) { showSolvedDaily(); return; } // a solved official daily is never regenerated or re-tracked
   window.StopWisdom&&StopWisdom.hide();
-  var seed = daily ? LG.dayKey() : (Date.now().toString(36) + Math.random().toString(36).slice(2, 7));
+  var seed = daily ? (ch && /^\d{4}-\d{2}-\d{2}$/.test(ch) ? ch : LG.dayKey()) : (ch || (Date.now().toString(36) + Math.random().toString(36).slice(2, 7)));
   var g = LG.generate(daily ? dailyDiff(seed) : diff, daily ? 'daily-' + seed : seed, daily ? dailyGenSpec(seed) : null);
   S = { v: 1, diff: daily ? dailyDiff(seed) : diff, seed: seed, daily: daily ? seed : '', puz: g.puzzle, sol: g.solution, cur: g.puzzle.slice(), notes: g.puzzle.map(function () { return 0; }),
         hist: [], hintsUsed: 0, mistakes: 0, el: 0, timed: !!prefs.timed, done: false, sel: -1, counted: 0 };
@@ -1105,6 +1113,10 @@ function openWin() {
   $('wResult').hidden = !S.daily; paintWinShare(); paintChallenge();
   paintDailyMeta();
   show('win'); confetti();
+  try {
+    if (window.S60Challenge) S60Challenge.mountEnd($('win'), { seed: S.daily || S.seed, score: challengeScore(), name: (document.querySelector('h1') && document.querySelector('h1').textContent) || 'stop60.no' });
+    if (window.S60Next) S60Next.show({ root: $('win'), score: challengeScore() });
+  } catch (eCh) {}
 }
 $('wAgain').onclick = function () { ac(); newBoard(S ? S.diff : 'easy', false); };
 $('wMenu').onclick = function () { openMenu(); };
@@ -1200,7 +1212,16 @@ if (DEBUG && !/nobadge/.test(location.search)) { var dbg = document.createElemen
 paintDailyMeta(); setInterval(paintDailyMeta, 1000);
 try {
   var wantDaily = /(?:[?&]daily=1(?:&|$))|(?:#daily(?:\b|$))/.test((location.search || '') + (location.hash || ''));
-  if (wantDaily) {
+  var ch = challengeParam();
+  if (ch) {
+    if (/^\d{4}-\d{2}-\d{2}$/.test(ch) && ch === LG.dayKey()) {
+      if (todayDailySolved()) { if (!(S && S.done && S.daily === LG.dayKey() && !$('win').hidden)) showSolvedDaily(); else hide('menu'); }
+      else if (S && !S.done && S.daily === LG.dayKey()) hide('menu');
+      else ask('medium', true);
+    } else if (!(S && !S.done && S.seed === ch)) {
+      newBoard('easy', /^\d{4}-\d{2}-\d{2}$/.test(ch));
+    }
+  } else if (wantDaily) {
     if (todayDailySolved()) { if (!(S && S.done && S.daily === LG.dayKey() && !$('win').hidden)) showSolvedDaily(); else hide('menu'); }
     else if (S && !S.done && S.daily === LG.dayKey()) hide('menu');
     else ask('medium', true); // unfinished practice still confirms before a new daily
@@ -1213,5 +1234,8 @@ try {
 <script>addEventListener("load",function(){window.StopWisdom&&StopWisdom.show({after:document.getElementById("mDaily")})});</script>
 <script src="/assets/s60-back.js?v=2" data-game="logikk" data-pos="tl" data-compact="1" data-end="after:#wAgain|in:#menu .card" defer></script>
 <script src="/assets/s60-cameo.js?v=3" data-game="logikk" data-block=".ov" data-ls="logikk_prefs_v1:mute" data-top="60" defer></script>
+<script src="/assets/s60-challenge.js?v=1" defer></script>
+<script src="/assets/s60-retention.js?v=2" defer></script>
+<script src="/assets/s60-next.js?v=9" defer></script>
 </body>
 </html>
